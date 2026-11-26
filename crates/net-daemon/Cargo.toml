@@ -1,0 +1,58 @@
+[package]
+name = "net-daemon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Privileged Windows multi-WAN routing daemon using Wintun, WFP, smoltcp, and HTB shaping"
+
+[dependencies]
+shared-proto = { path = "../shared-proto" }
+serde.workspace = true
+serde_json = "1.0.154"
+parking_lot = "0.12.5"
+tokio = { version = "1.53.3", features = [
+    "rt-multi-thread",
+    "sync",
+    "time",
+    "net",
+    "io-util",
+    "macros",
+    "signal",
+] }
+thiserror.workspace = true
+dashmap = "6"
+smoltcp = { version = "0.12", default-features = false, features = [
+    "std",
+    "medium-ip",
+    "proto-ipv4",
+    "proto-ipv6",
+    "socket-tcp",
+    "socket-udp",
+] }
+sha2 = "0.10"
+socket2 = { version = "0.6.5", features = ["all"] }
+tracing = "0.1.44"
+windows = { version = "0.58.0", features = [
+    "Win32_Foundation",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_NetworkManagement_WiFi",
+    "Win32_NetworkManagement_WindowsFilteringPlatform",
+    "Win32_Networking_WinSock",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Security_Cryptography",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Diagnostics_Etw",
+    "Win32_System_IO",
+    "Win32_System_Kernel",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Pipes",
+    "Win32_System_Rpc",
+    "Win32_System_Services",
+    "Win32_System_Threading",
+    "Win32_System_Time",
+] }

@@ -1,0 +1,12 @@
+[package]
+name = "shared-proto"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Framed postcard IPC protocol, policy models, and telemetry types shared by NetControlCenter"
+
+[dependencies]
+serde.workspace = true
+postcard.workspace = true
+thiserror.workspace = true
